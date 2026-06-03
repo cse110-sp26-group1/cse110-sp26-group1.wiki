@@ -1,20 +1,41 @@
-### Navigation
+### [[Home]]
 
-**Start**
-- [[Home]]
+**Getting Started**
 - [[Getting Started]]
+  - [[Prerequisites]]
+  - [[Backend Setup]]
+  - [[Frontend Setup]]
+  - [[Running Tests]]
 
 **Architecture**
 - [[Architecture]]
-- [[Product Overview]]
-- [[Database]]
+  - [[Product Overview]]
+  - [[Database]]
+  - [[Request Flow]]
+  - [[ADR and Decisions]]
 
-**Implementation**
+**Backend**
 - [[Backend]]
+  - [[Setup and Wrangler]]
+  - [[Authentication]]
+  - [[Routing]]
+  - [[Backend Testing]]
+
+**Frontend**
 - [[Frontend]]
+  - [[Structure]]
+  - [[API Integration]]
+  - [[Styling]]
+  - [[Frontend Testing]]
 
-**Reference**
+**API Reference**
 - [[API Reference]]
+  - [[Issues]]
+  - [[Teams]]
+  - [[Invites]]
+  - [[Agent]]
 
-**Operations**
-- [[CI/CD]]
+**CI/CD**
+- [[CI/CD and Linting]]
+  - [[CI/CD Pipeline]]
+  - [[Semantic Versioning/Changelog]]
