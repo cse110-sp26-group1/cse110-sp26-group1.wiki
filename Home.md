@@ -1,62 +1,52 @@
-# Product Overview
+# Allegro — Maintainer Wiki
 
-**Allegro** is a team-based issue tracker for developers who want AI assistance without handing the whole workflow to an autonomous agent (unlike tools such as Beads that drive engineering end-to-end). 
+Technical documentation for **[Allegro](https://cse110-sp26-group1.github.io/cse110-sp26-group1/html/login.html)**, a team-based issue tracker where humans manage issues in the web UI and optional CLI connects coding agents to the same backend (Cloudflare Worker + D1).
 
-Humans stay in charge: they create and manage issues in a familiar UI, while the backend uses an **LLM layer** only to turn rough input into structured issue fields at creation time. 
-
-Separately, a developer can connect **their own** coding agent (e.g. Claude) to Allegro through our **CLI tool** that talks to our backend and uses it while working in their local codebase, being able to use our CLI tool to make any necessary issue updates.
-
-One Cloudflare Worker and one D1 database remain the shared source of truth for the UI, the API, and the CLI tool.
+This wiki is for **project maintainers**: architecture, implementation, API reference, and operations. It does not replace the repo’s user or contributor guides.
 
 ---
 
-## How the product works
+## Repository (start here)
 
-### People and teams
-
-- Users register and log in; the Worker issues session tokens stored in D1.
-- **Teams** are isolated workspaces (similar to a GitHub repository or Slack workspace). Membership and roles (`admin` / `member`) are stored in `team_members`.
-- **Invites** manage collaboration: admins invite existing users; invitees accept or decline. Access stays permission-controlled rather than open join.
-
-### Issues (human side)
-
-- **Humans create issues** inside a team they belong to (title, description, priority, status, tags, and richer debugging fields over time).
-- Raw form input is passed through an **LLM layer** on the backend so unstructured text becomes consistent, structured fields before storage—less friction for humans, cleaner context for agents. See [ADR](../../ADR/adr.md).
-- **Issues belong to exactly one team**; listing, filtering, and permissions are scoped by `team_id`.
-
-### Agents (machine side)
-
-- **Agents process issues** by reading and updating structured issue data via a CLI tool that accesses our backend, a critical part of our dual-interface decision.
-- The issue row holds human-facing summaries plus agent-oriented fields (for example stack trace, hypothesis, affected files, resolution notes, ...).
+| Resource | Description |
+| -------- | ----------- |
+| [README](https://github.com/cse110-sp26-group1/cse110-sp26-group1) | Project intro and links into this wiki |
+| [User Guide](https://github.com/cse110-sp26-group1/cse110-sp26-group1/blob/main/USER_GUIDE.md) | End-user onboarding, workflows, CLI usage |
+| [Contributing](https://github.com/cse110-sp26-group1/cse110-sp26-group1/blob/main/CONTRIBUTING.md) | Branches, commits, PRs, contribution workflow |
+| [Live app](https://cse110-sp26-group1.github.io/cse110-sp26-group1/html/login.html) | Deployed UI |
 
 ---
 
-### Request flow (frontend ↔ worker ↔ D1)
+## Wiki sections
 
-1. The **frontend** calls the Worker over HTTPS (`/auth`, `/teams`, `/invites`, `/issues`, and related routes) with CORS. Protected routes send `Authorization: Bearer <token>`.
-2. The **Cloudflare Worker** validates the session, enforces team membership and admin rules, runs route handlers, and invokes the LLM when creating or updating issues.
-3. **D1** (SQLite) persists users, teams, memberships, invites, issues, and sessions. Deleting a team cascades to that team’s members, issues, and invites.
+Use the **sidebar** for full navigation. Quick entry points:
 
-The Worker is deployed from GitHub Actions on pushes to `main`. Database schema changes are applied separately with `wrangler d1 execute` when `schema.sql` changes.
+### Getting Started
+New to the codebase? Start with [[Getting Started]], then [[Prerequisites]] and [[Backend Setup]].
 
-For a visual event-flow diagram, see the [team Miro Board](https://miro.com/app/board/uXjVHW-uylY=/?share_link_id=611506169928).
+### Architecture
+How the product is designed: [[Architecture]] → [[Product Overview]], [[Database]], [[Request Flow]], [[ADR and Decisions]].
+
+### Implementation
+- **Backend:** [[Backend]] — Worker, D1, auth, routes, [[Backend Testing]]
+- **Frontend:** [[Frontend]] — structure, API integration, styling, [[Frontend Testing]]
+
+### API Reference
+HTTP endpoints by resource: [[API Reference]] → [[API Issues]], [[API Teams]], [[API Invites]], [[API Agent]].
+
+### Operations
+[[CI/CD]] → [[CI/CD Pipeline]], [[Semantic Versioning/Changelog]].
 
 ---
 
-## Design principles (note: this table could use some work)
+## What belongs in the wiki vs the repo
 
+| Wiki | Repository |
+| ---- | ---------- |
+| Architecture, backend/frontend deep dives, API docs, CI/CD | `USER_GUIDE.md`, `CONTRIBUTING.md`, ADRs |
 
-| Piece                        | What it does                                                                                                    |
-| ---------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| **Two faces, one backend**   | Browser UI for humans; CLI tool for external agents; same Worker and D1.                                        |
-| **LLM layer**                | Structures issue text when humans create issues (not a separate autonomous agent).                              |
-| **Cloudflare (Worker + D1)** | API runs on Workers; data lives in D1 (SQLite). Schema updates are applied with Wrangler, separate from deploy. |
+When you change behavior, update the relevant **wiki page** and, if needed, **code or ADR in the same PR cycle** so docs do not drift. This practice would have certainly helped us if we employed it, so we suggest it for future maintainers.
 
+---
 
-## Related documentation
-
-- [Database architecture](./database.md) — tables, relationships, and cascade behavior
-- [ADR](../../ADR/adr.md) — dual-interface API, LLM structuring, and Cloudflare stack
-- [API routes](../../issue-tracker-api/ROUTES.md) — endpoint surface
-- [Frontend overview](../../frontend/doc_overview.md) — static UI prototype and local run instructions (note: update later once we update where the docs are located)
-
+*CSE 110 — The Opera House*
