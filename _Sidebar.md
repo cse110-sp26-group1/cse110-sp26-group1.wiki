@@ -1,7 +1,20 @@
 ### Navigation
 
+**Start**
 - [[Home]]
 - [[Getting Started]]
+
+**Architecture**
 - [[Architecture]]
+- [[Product Overview]]
+- [[Database]]
+
+**Implementation**
+- [[Backend]]
+- [[Frontend]]
+
+**Reference**
 - [[API Reference]]
-- [[CI CD and Linting]]
+
+**Operations**
+- [[CI/CD]]
