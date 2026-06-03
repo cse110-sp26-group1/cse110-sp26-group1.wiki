@@ -33,7 +33,7 @@
   - [[Issues]]
   - [[Teams]]
   - [[Invites]]
-  - [[Agent]]
+  - [[Agents]]
 
 **CI/CD**
 - [[CI/CD and Linting]]
