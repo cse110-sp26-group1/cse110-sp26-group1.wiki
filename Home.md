@@ -1,6 +1,6 @@
 # Allegro — Maintainer Wiki
 
-Technical documentation for **[Allegro](https://cse110-sp26-group1.github.io/cse110-sp26-group1/html/login.html)**, a team-based issue tracker where humans manage issues in the web UI and optional CLI connects coding agents to the same backend (Cloudflare Worker + D1).
+Technical documentation for **[Allegro](https://cse110-sp26-group1.github.io/cse110-sp26-group1/html/login.html)**, a team-based issue tracker where humans manage issues in the web UI and optional CLI Tool connects coding agents to the same backend (Cloudflare Worker + D1).
 
 This wiki is for **project maintainers**: architecture, implementation, API reference, and operations. It does not replace the repo’s user or contributor guides.
 
@@ -11,7 +11,7 @@ This wiki is for **project maintainers**: architecture, implementation, API refe
 | Resource | Description |
 | -------- | ----------- |
 | [README](https://github.com/cse110-sp26-group1/cse110-sp26-group1) | Project intro and links into this wiki |
-| [User Guide](https://github.com/cse110-sp26-group1/cse110-sp26-group1/blob/main/USER_GUIDE.md) | End-user onboarding, workflows, CLI usage |
+| [User Guide](https://github.com/cse110-sp26-group1/cse110-sp26-group1/blob/main/USER_GUIDE.md) | End-user onboarding, workflows, CLI Tool usage |
 | [Contributing](https://github.com/cse110-sp26-group1/cse110-sp26-group1/blob/main/CONTRIBUTING.md) | Branches, commits, PRs, contribution workflow |
 | [Live app](https://cse110-sp26-group1.github.io/cse110-sp26-group1/html/login.html) | Deployed UI |
 
