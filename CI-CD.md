@@ -1,4 +1,4 @@
-# CI/CD and Linting
+# CI/CD 
 
 ## Overview
 
