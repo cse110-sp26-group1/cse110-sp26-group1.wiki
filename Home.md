@@ -28,7 +28,7 @@ New to the codebase? Start with [[Getting Started]], then [[Prerequisites]] and 
 How the product is designed: [[Architecture]] → [[Product Overview]], [[Database]], [[Request Flow]], [[ADR and Decisions]].
 
 ### Implementation
-- **Backend:** [[Backend]] — Worker, D1, auth, routes, [[Backend Testing]]
+- **Backend:** [[Backend Setup]] — Worker, D1, auth, [[Routing]], [[Backend Testing]]
 - **Frontend:** [[Frontend]] — structure, API integration, styling, [[Frontend Testing]]
 
 ### API Reference
