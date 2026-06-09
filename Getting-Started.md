@@ -33,7 +33,7 @@ cd cse110-sp26-group1
 
 ## Install dependencies
 
-### Repo root (linting and formatting)
+### Repo root
 
 ```bash
 npm install
@@ -50,7 +50,7 @@ npm install
 
 Then follow [[Backend Setup]] to apply the D1 schema and start the dev server.
 
-### CLI (optional)
+### CLI Tool
 
 Only if you are testing the `allegro` CLI tool — see the repo User Guide. Not required for web UI or Worker development.
 
