@@ -32,7 +32,7 @@ How the product is designed: [[Architecture]] → [[Product Overview]], [[Databa
 - **Frontend:** [[Frontend]] — structure, API integration, styling, [[Frontend Testing]]
 
 ### API Reference
-HTTP endpoints by resource: [[Issues]], [[Teams]], [[Invites]], [[Agents]]. [[LLM]].
+HTTP endpoints by resource: [[Issues]], [[Teams]], [[Invites]], [[Agents]], [[LLM]].
 
 ### Operations
 [[CI/CD]] → [[Semantic Versioning/Changelog]].
