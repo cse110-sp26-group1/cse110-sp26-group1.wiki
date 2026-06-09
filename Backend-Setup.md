@@ -4,7 +4,7 @@ Run the Allegro API locally with **Cloudflare Workers + local D1**. All commands
 
 **Before this page:** [[Prerequisites]] and [[Getting Started]]
 
-**Related:** [[Database]], [[Authentication]], [[Routing]], [[Backend Testing]], [[Setup and Wrangler]]
+**Related:** [[Database]], [[Authentication]], [[Routing]], [[Backend Testing]]
 
 ---
 
@@ -225,7 +225,7 @@ Prefer the **API** for realistic data (password hashing, sessions, team membersh
 
 The same Wrangler patterns apply to production by switching `--local` → `--remote` for D1 — coordinate with the team before touching remote data.
 
-Deploy details: [[Setup and Wrangler]] or [[CI/CD Pipeline]].
+Deploy details: [[CI/CD]].
 
 ---
 
