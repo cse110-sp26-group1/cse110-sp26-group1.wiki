@@ -48,5 +48,3 @@ HTTP endpoints by resource: [[API Reference]] → [[Issues]], [[Teams]], [[Invit
 When you change behavior, update the relevant **wiki page** and, if needed, **code or ADR in the same PR cycle** so docs do not drift. This practice would have certainly helped us if we employed it, so we suggest it for future maintainers.
 
 ---
-
-*CSE 110 — The Opera House*
