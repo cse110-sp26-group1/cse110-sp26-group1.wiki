@@ -15,11 +15,9 @@
   - [[ADR and Decisions]]
 
 **Backend**
-- [[Backend]]
-  - [[Setup and Wrangler]]
-  - [[Authentication]]
-  - [[Routing]]
-  - [[Backend Testing]]
+- [[Authentication]]
+- [[Routing]]
+- [[Backend Testing]]
 
 **Frontend**
 - [[Frontend]]
