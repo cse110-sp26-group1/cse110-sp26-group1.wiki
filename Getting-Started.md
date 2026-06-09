@@ -102,7 +102,7 @@ cse110-sp26-group1/
 | Product design | [[Product Overview]] |
 | Tables and relationships | [[Database]] |
 | HTTP endpoints | [[API Reference]] |
-| Deploy and CI | [[CI/CD and Linting]] |
+| Deploy and CI | [[CI/CD]] |
 
 ---
 
