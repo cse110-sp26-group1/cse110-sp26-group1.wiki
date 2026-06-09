@@ -38,7 +38,7 @@ One Cloudflare Worker and one D1 database remain the shared source of truth for 
 2. The **Cloudflare Worker** validates the session, enforces team membership and admin rules, runs route handlers, and invokes the LLM when creating or updating issues.
 3. **D1** (SQLite) persists users, teams, memberships, invites, issues, and sessions. Deleting a team cascades to that team’s members, issues, and invites.
 
-The Worker is deployed from GitHub Actions on pushes to `main`. Database schema changes are applied separately with `wrangler d1 execute` when `schema.sql` changes. See [[CI/CD Pipeline]] and [[Backend Setup]].
+The Worker is deployed from GitHub Actions on pushes to `main`. Database schema changes are applied separately with `wrangler d1 execute` when `schema.sql` changes. See [[CI/CD]] and [[Backend Setup]].
 
 For a visual event-flow diagram, see the [team Miro Board](https://miro.com/app/board/uXjVHW-uylY=/?share_link_id=539583724662).
 
