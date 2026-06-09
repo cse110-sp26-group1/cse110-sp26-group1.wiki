@@ -35,7 +35,7 @@ How the product is designed: [[Architecture]] → [[Product Overview]], [[Databa
 HTTP endpoints by resource: [[API Reference]] → [[Issues]], [[Teams]], [[Invites]], [[Agents]].
 
 ### Operations
-[[CI/CD]] → [[CI/CD Pipeline]], [[Semantic Versioning/Changelog]].
+[[CI/CD]] → [[Semantic Versioning/Changelog]].
 
 ---
 
