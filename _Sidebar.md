@@ -36,6 +36,5 @@
   - [[Agents]]
 
 **CI/CD**
-- [[CI/CD and Linting]]
-  - [[CI/CD Pipeline]]
+- [[CI/CD]]
   - [[Semantic Versioning/Changelog]]
