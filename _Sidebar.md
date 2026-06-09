@@ -27,11 +27,11 @@
   - [[Frontend Testing]]
 
 **API Reference**
-- [[API Reference]]
-  - [[Issues]]
-  - [[Teams]]
-  - [[Invites]]
-  - [[Agents]]
+- [[Issues]]
+- [[Teams]]
+- [[Invites]]
+- [[Agents]]
+- [[LLM]]
 
 **CI/CD**
 - [[CI/CD]]
