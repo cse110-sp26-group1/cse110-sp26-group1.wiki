@@ -39,8 +39,10 @@ This is the List Team Issues endpoint. It fetches a filtered and ordered collect
 GET /issues?team_id=1&status=In+Progress&priority=High&sort_by=title&order=desc HTTP/1.1
 Host: localhost
 Authorization: Bearer perfect-session-token
+```
 
-Example Response (200 OK)
+### Example Response (200 OK)
+```json
 [
   {
     "id": 12,
@@ -71,7 +73,7 @@ Example Response (200 OK)
 ]
 ```
 
-## Purpose / Why We Need This Path
+### Purpose / Why We Need This Path
 Populates active task lists, sprint boards, and logging summaries inside client user interfaces. Dynamic parameter checking appends placeholder criteria safely on a baseline query, providing expansive filtering combinations without exposing the router to text manipulation injection hazards.
 
 ## 2. Get a Single Issue Endpoint
@@ -91,7 +93,7 @@ Host: localhost
 Authorization: Bearer perfect-session-token
 ```
 
-Example Response (200 OK)
+### Example Response (200 OK)
 ```json
 {
   "id": 12,
@@ -120,3 +122,40 @@ Example Response (200 OK)
   "updated_at": "2026-06-10T14:30:00.000Z"
 }
 ```
+
+### Purpose / Why We Need This Path
+Provides focused problem context information whenever a user opens an inspector card panel. It enforces strict multi-tenant context barriers, cross-referencing team rosters to reject requests with a 403 Forbidden if an outside authenticated user tries to peek at records belonging to another team workspace context.
+
+## 3. Create a New Issue Endpoint
+### Endpoint Description
+This is the Create a New Issue endpoint. It ingests task information parameters, hooks into a mid-flight DeepSeek LLM enrichment pass, and inserts the generated task record into database tables.
+
+### Method and URL Path
+POST /issues
+
+### Parameter Matrix
+Accepts either standard JSON payloads (application/json) or multipart form files (multipart/form-data) to facilitate automated system logging alongside manual dashboard creation.
+
+title (Body/Field, Required, Non-Empty String): High-level issue summary headline.
+
+description (Body/Field, Required, Non-Empty String): Main core descriptive context or conversational dump.
+
+team_id (Body/Field, Required, Positive Integer): Hosting team workspace index key.
+
+status (Body/Field, Optional, Enum String): Defaults to Open if omitted.
+
+priority (Body/Field, Optional, Enum String): Defaults to Medium if omitted.
+
+category (Body/Field, Optional, Enum String): Defaults to Bug if omitted.
+
+difficulty (Body/Field, Optional, Enum String): Auto-inferred by the LLM layer if left empty.
+
+tags (Body/Field, Optional, Array of Strings / Comma Separated String for Multipart): Keyword links matching permitted lists.
+
+assigned_to (Body/Field, Optional, Positive Integer): Target assignee engineer identifier. Evaluated mid-flight to guarantee that the assignee holds active membership on the target team context.
+
+test_mode (Body/Field, Optional, Boolean/String "true"): Disables external DeepSeek AI network clusters to seamlessly output a predictable mock structure for test suite execution.
+
+attachments (Multipart Field, Optional, Files): Supporting logs or .txt tracking text files. Ingestion processes extract text content from files and append them directly to the user description field before structural parsing occurs.
+
+### Example Request Line
