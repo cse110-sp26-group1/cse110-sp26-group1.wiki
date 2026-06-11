@@ -178,5 +178,5 @@ Authorization: Bearer 550e8400-e29b-41d4-a716-446655440000
 
 ## Related documentation
 
-- [Auth middleware](../backend/auth.md) — how the auth system works, session model, and protecting routes
-- [API routing](../backend/routes.md) — how requests are routed to handlers
+- [[Authentication]] — how the auth system works, session model, and protecting routes
+- [[Routing]] — how requests are routed to handlers
