@@ -1,6 +1,6 @@
 # Getting Started
 
-This path is for **developers maintaining the codebase**. For end-user onboarding and CLI agent setup, use the repo [User Guide](https://github.com/cse110-sp26-group1/cse110-sp26-group1/blob/main/USER_GUIDE.md).
+This path is for **developers maintaining the codebase**. For end-user onboarding and CLI agent setup, look at the README.md in Allegro-CLT repo [Allegro-CLT repo](github.com/cse110-sp26-group1/Allegro-CLT).
 
 ---
 
@@ -9,7 +9,8 @@ This path is for **developers maintaining the codebase**. For end-user onboardin
 1. [[Prerequisites]] — Git, Node 18+, Python 3 (if running the UI locally)
 2. [[Backend Setup]] — Worker API + local D1 at `http://localhost:8787`
 3. [[Frontend Setup]] — optional; static UI against local or production API
-4. [[Running Tests]] — Vitest, lint, and format
+4. [[Command-line tool Setup]] - look at Allegro-CLT repo's README.md file for more details
+5. [[Running Tests]] — Vitest, lint, and format
 
 ---
 
