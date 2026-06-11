@@ -1,6 +1,6 @@
 # Getting Started
 
-This path is for **developers maintaining the codebase**. For end-user onboarding and CLI agent setup, look at the README.md in Allegro-CLT repo [Allegro-CLT repo](github.com/cse110-sp26-group1/Allegro-CLT).
+This path is for **developers maintaining the codebase**. For end-user onboarding and CLI agent setup, look at the README.md in [Allegro-CLT repo](github.com/cse110-sp26-group1/Allegro-CLT).
 
 ---
 
