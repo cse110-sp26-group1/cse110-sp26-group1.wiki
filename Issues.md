@@ -198,3 +198,57 @@ Content-Type: application/json
   }
 }
 ```
+### Purpose / Why We Need This Path
+Acts as the central ingestion pipeline for documenting bugs or stories. Passing raw titles, descriptions, and uploaded logs through the AI inference layer automatically extracts fine-grained engineering parameters (such as reproduction workflows, stack structures, hypotheses, and files), saving manual triage overhead.
+
+## 4. Partially Update an Issue Endpoint
+### Endpoint Description
+This is the Partially Update an Issue endpoint. It mutates specified data parameters on a targeted issue tracking row, while preserving all unmentioned variables intact via safe server-side queries.
+
+### Method and URL Path
+`PATCH /issues/:id`
+
+### Parameter Matrix
+Expects a JSON object containing at least one valid mutable field parameter to avoid empty resource updates:
+
+- id (Path Param, Required, Positive Integer): Database primary identifier of the targeted row.
+
+- title (Body, Optional, String): Length limit: 1 to 255 characters.
+
+- description (Body, Optional, String): Length limit: 1 to 10,000 characters.
+
+- summary (Body, Optional, String): Length limit: 1 to 5,000 characters.
+
+- status / priority / category / difficulty (Body, Optional, Enum Strings): Securely modifies tracking parameters using verified enum option checks.
+
+- tags (Body, Optional, String Array): Structural array of matching permitted tag elements.
+
+- assigned_to (Body, Optional, Positive Integer): Changes task assignment; evaluated mid-flight to enforce workspace membership group boundaries.
+
+- affected_files (Body, Optional, String Array): Structural files tracking array (Max 25 array file items, max 255 characters per string row path).
+
+- hypothesis / steps_to_reproduce / expected_behavior / actual_behavior / missing_information / attempt_notes / resolution_notes (Body, Optional, Mixed Strings/Arrays): Additional execution variables exposed for user updates or autonomous AI multi-agent interaction loops.
+
+Note: Server-side route handlers generate and enforce the updated_at server timestamp internally; body modifications sent inside client payloads are explicitly disregarded to preserve timeline auditing integrity.
+
+### Example Request Line
+```http
+PATCH /issues/42 HTTP/1.1
+Host: localhost
+Authorization: Bearer perfect-session-token
+Content-Type: application/json
+
+{
+  "status": "In Progress",
+  "assigned_to": 5,
+  "difficulty": "Easy"
+}
+```
+### Example Response (200 OK)
+```json
+{
+  "success": true
+}
+```
+### Purpose / Why We Need This Path
+Powers state changes on interactive user dashboards (such as drag-and-drop Kanban card transitions), collaborative assignment reallocation, and trial notes recorded during automated developer code execution runs. Utilizing SQL COALESCE update statements ensures that updating requests modify only explicit properties sent by the caller, keeping unmentioned elements safely isolated from accidental modification.
