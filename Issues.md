@@ -81,7 +81,7 @@ Populates active task lists, sprint boards, and logging summaries inside client 
 This is the Get a Single Issue endpoint. It targets and returns detailed column contents for an individual tracking row based on its unique integer key.
 
 ### Method and URL Path
-GET /issues/:id
+`GET /issues/:id`
 
 ### Parameter Matrix
 id (Path Param, Required, Positive Integer): Primary auto-incrementing key of the targeted tracking row. Non-integer, zero, or negative formats immediately short-circuit with a 400 Bad Request validation error.
@@ -131,31 +131,70 @@ Provides focused problem context information whenever a user opens an inspector 
 This is the Create a New Issue endpoint. It ingests task information parameters, hooks into a mid-flight DeepSeek LLM enrichment pass, and inserts the generated task record into database tables.
 
 ### Method and URL Path
-POST /issues
+`POST /issues`
 
 ### Parameter Matrix
 Accepts either standard JSON payloads (application/json) or multipart form files (multipart/form-data) to facilitate automated system logging alongside manual dashboard creation.
 
-title (Body/Field, Required, Non-Empty String): High-level issue summary headline.
+- title (Body/Field, Required, Non-Empty String): High-level issue summary headline.
 
-description (Body/Field, Required, Non-Empty String): Main core descriptive context or conversational dump.
+- description (Body/Field, Required, Non-Empty String): Main core descriptive context or conversational dump.
 
-team_id (Body/Field, Required, Positive Integer): Hosting team workspace index key.
+- team_id (Body/Field, Required, Positive Integer): Hosting team workspace index key.
 
-status (Body/Field, Optional, Enum String): Defaults to Open if omitted.
+- status (Body/Field, Optional, Enum String): Defaults to Open if omitted.
 
-priority (Body/Field, Optional, Enum String): Defaults to Medium if omitted.
+- priority (Body/Field, Optional, Enum String): Defaults to Medium if omitted.
 
-category (Body/Field, Optional, Enum String): Defaults to Bug if omitted.
+- category (Body/Field, Optional, Enum String): Defaults to Bug if omitted.
 
-difficulty (Body/Field, Optional, Enum String): Auto-inferred by the LLM layer if left empty.
+- difficulty (Body/Field, Optional, Enum String): Auto-inferred by the LLM layer if left empty.
 
-tags (Body/Field, Optional, Array of Strings / Comma Separated String for Multipart): Keyword links matching permitted lists.
+- tags (Body/Field, Optional, Array of Strings / Comma Separated String for Multipart): Keyword links matching permitted lists.
 
-assigned_to (Body/Field, Optional, Positive Integer): Target assignee engineer identifier. Evaluated mid-flight to guarantee that the assignee holds active membership on the target team context.
+- assigned_to (Body/Field, Optional, Positive Integer): Target assignee engineer identifier. Evaluated mid-flight to guarantee that the assignee holds active membership on the target team context.
 
-test_mode (Body/Field, Optional, Boolean/String "true"): Disables external DeepSeek AI network clusters to seamlessly output a predictable mock structure for test suite execution.
+- test_mode (Body/Field, Optional, Boolean/String "true"): Disables external DeepSeek AI network clusters to seamlessly output a predictable mock structure for test suite execution.
 
-attachments (Multipart Field, Optional, Files): Supporting logs or .txt tracking text files. Ingestion processes extract text content from files and append them directly to the user description field before structural parsing occurs.
+- attachments (Multipart Field, Optional, Files): Supporting logs or .txt tracking text files. Ingestion processes extract text content from files and append them directly to the user description field before structural parsing occurs.
 
 ### Example Request Line
+```http
+POST /issues HTTP/1.1
+Host: localhost
+Authorization: Bearer perfect-session-token
+Content-Type: application/json
+
+{
+  "title": "UI Navbar Overlap",
+  "description": "Navigation overlay breaks on narrow mobile dimensions.",
+  "team_id": 1,
+  "category": "Bug",
+  "tags": ["ui"]
+}
+```
+### Example Response (201 Created)
+```json
+{
+  "success": true,
+  "id": 42,
+  "enriched": {
+    "summary": "UI elements rendering out-of-bounds on mobile viewports.",
+    "status": "Open",
+    "priority": "Medium",
+    "category": "Bug",
+    "difficulty": "Easy",
+    "tags": ["ui"],
+    "entry_point": null,
+    "error_type": null,
+    "error_message": null,
+    "stack_trace": [],
+    "affected_files": [],
+    "expected_behavior": "Navbar collapses responsively.",
+    "actual_behavior": "Navbar elements break rendering container grids.",
+    "missing_information": null,
+    "steps_to_reproduce": ["1. Emulate mobile screen size", "2. Open header layout menu"],
+    "hypothesis": "Missing viewport element media bounds in standard stylesheet layers."
+  }
+}
+```
