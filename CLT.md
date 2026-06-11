@@ -4,8 +4,8 @@ This document explains about the Allegro Command-Line Tool.
 
 **Related files:**
 
-- [clt-user-guide](https://github.com/cse110-sp26-group1/cse110-sp26-group1/blob/main/cli/CLT-user-guide.md)
-- [SKILL.md](https://github.com/cse110-sp26-group1/cse110-sp26-group1/blob/main/cli/SKILL.md)
+- [clt-user-guide](https://github.com/cse110-sp26-group1/Allegro-CLT/blob/main/README.md)
+- [SKILL.md](https://github.com/cse110-sp26-group1/Allegro-CLT/blob/main/cli/SKILL.md)
 
 **Purpose:**
 
