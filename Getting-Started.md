@@ -9,8 +9,7 @@ This path is for **developers maintaining the codebase**. For end-user onboardin
 1. [[Prerequisites]] — Git, Node 18+, Python 3 (if running the UI locally)
 2. [[Backend Setup]] — Worker API + local D1 at `http://localhost:8787`
 3. [[Frontend Setup]] — optional; static UI against local or production API
-4. [[Command-line tool Setup]] - look at Allegro-CLT repo's README.md file for more details
-5. [[Running Tests]] — Vitest, lint, and format
+4. [[Running Tests]] — Vitest, lint, and format
 
 ---
 
