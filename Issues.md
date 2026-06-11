@@ -92,6 +92,7 @@ Authorization: Bearer perfect-session-token
 ```
 
 Example Response (200 OK)
+```json
 {
   "id": 12,
   "team_id": 1,
@@ -118,3 +119,4 @@ Example Response (200 OK)
   "created_at": "2026-06-10T12:00:00.000Z",
   "updated_at": "2026-06-10T14:30:00.000Z"
 }
+```
