@@ -85,6 +85,8 @@ GET /issues/:id
 id (Path Param, Required, Positive Integer): Primary auto-incrementing key of the targeted tracking row. Non-integer, zero, or negative formats immediately short-circuit with a 400 Bad Request validation error.
 
 ### Example Request Line
+```http
 GET /issues/12 HTTP/1.1
 Host: localhost
 Authorization: Bearer perfect-session-token
+```
