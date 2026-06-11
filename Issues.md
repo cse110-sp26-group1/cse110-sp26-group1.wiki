@@ -69,6 +69,7 @@ Example Response (200 OK)
     "updated_at": "2026-06-10T14:30:00.000Z"
   }
 ]
+```
 
 ## Purpose / Why We Need This Path
 Populates active task lists, sprint boards, and logging summaries inside client user interfaces. Dynamic parameter checking appends placeholder criteria safely on a baseline query, providing expansive filtering combinations without exposing the router to text manipulation injection hazards.
