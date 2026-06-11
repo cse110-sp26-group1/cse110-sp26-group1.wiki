@@ -45,7 +45,7 @@ HTTP endpoints by resource: [[Issues]], [[Teams]], [[Invites]], [[Agents]], [[LL
 
 | Wiki | Repository |
 | ---- | ---------- |
-| Architecture, backend/frontend deep dives, API docs, CI/CD | `USER_GUIDE.md`, `CONTRIBUTING.md`, ADRs |
+| Architecture, backend/frontend deep dives, API docs, CI/CD | `USER-GUIDE.md`, `CONTRIBUTING.md`, ADRs |
 
 When you change behavior, update the relevant **wiki page** and, if needed, **code or ADR in the same PR cycle** so docs do not drift. This practice would have certainly helped us if we employed it, so we suggest it for future maintainers.
 
