@@ -141,5 +141,5 @@ When the session expires the user gets a 401 with no warning. No silent refresh 
 
 ## Related documentation
 
-- [Auth] — endpoint request/response reference
-- [Routing] — how routing and CORS work
+- [[Auth]] — endpoint request/response reference
+- [[Routing]] — how routing and CORS work
