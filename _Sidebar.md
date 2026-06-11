@@ -34,6 +34,7 @@
 - [[Teams]]
 - [[Invites]]
 - [[Agents]]
+- [[Auth]]
 - [[LLM]]
 
 **CI/CD**
