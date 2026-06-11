@@ -2,6 +2,8 @@
 
 Technical documentation for **[Allegro](https://cse110-sp26-group1.github.io/cse110-sp26-group1/html/login.html)**, a team-based issue tracker where humans manage issues in the web UI and optional CLI Tool connects coding agents to the same backend (Cloudflare Worker + D1).
 
+Note: The Allegro UI hosted GitHub page is currently being flagged as dangerous for users. For testing purposes, turn off safe browsing.
+
 This wiki is for **project maintainers**: architecture, implementation, API reference, and operations. It does not replace the repo’s user or contributor guides.
 
 ---
