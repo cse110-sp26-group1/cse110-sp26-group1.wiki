@@ -90,3 +90,31 @@ GET /issues/12 HTTP/1.1
 Host: localhost
 Authorization: Bearer perfect-session-token
 ```
+
+Example Response (200 OK)
+{
+  "id": 12,
+  "team_id": 1,
+  "created_by": 4,
+  "title": "Database Connection Timeout",
+  "description": "The connection pool is exhausted under heavy load.",
+  "summary": "AI-generated or manual summary context.",
+  "status": "In Progress",
+  "priority": "High",
+  "category": "Bug",
+  "tags": ["database", "performance"],
+  "difficulty": "Hard",
+  "entry_point": "src/db/pool.js",
+  "error_type": "TimeoutError",
+  "error_message": "Pool connections exhausted",
+  "stack_trace": ["TimeoutError: pool exhausted at Connection.acquire..."],
+  "affected_files": ["src/db/pool.js"],
+  "expected_behavior": "Connections should be released properly back to the pool.",
+  "actual_behavior": "Connections leak and exceed maximum limit under concurrency.",
+  "missing_information": null,
+  "steps_to_reproduce": ["1. Fire 100 concurrent requests", "2. Monitor pool usage"],
+  "hypothesis": "Leaking connection handles in async route blocks.",
+  "assigned_to": 5,
+  "created_at": "2026-06-10T12:00:00.000Z",
+  "updated_at": "2026-06-10T14:30:00.000Z"
+}
