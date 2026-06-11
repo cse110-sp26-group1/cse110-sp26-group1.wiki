@@ -4,7 +4,6 @@
 - [[Getting Started]]
   - [[Prerequisites]]
   - [[Backend Setup]]
-  - [[Command-line tool Setup]]
   - [[Frontend Setup]]
   - [[Running Tests]]
 
