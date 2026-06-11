@@ -70,20 +70,20 @@ Example Response (200 OK)
   }
 ]
 
-Purpose / Why We Need This Path
+## Purpose / Why We Need This Path
 Populates active task lists, sprint boards, and logging summaries inside client user interfaces. Dynamic parameter checking appends placeholder criteria safely on a baseline query, providing expansive filtering combinations without exposing the router to text manipulation injection hazards.
 
-2. Get a Single Issue Endpoint
-Endpoint Description
+## 2. Get a Single Issue Endpoint
+### Endpoint Description
 This is the Get a Single Issue endpoint. It targets and returns detailed column contents for an individual tracking row based on its unique integer key.
 
-Method and URL Path
+### Method and URL Path
 GET /issues/:id
 
-Parameter Matrix
+### Parameter Matrix
 id (Path Param, Required, Positive Integer): Primary auto-incrementing key of the targeted tracking row. Non-integer, zero, or negative formats immediately short-circuit with a 400 Bad Request validation error.
 
-Example Request Line
+### Example Request Line
 GET /issues/12 HTTP/1.1
 Host: localhost
 Authorization: Bearer perfect-session-token
