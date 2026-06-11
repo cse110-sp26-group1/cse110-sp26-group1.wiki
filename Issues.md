@@ -282,3 +282,19 @@ Allows users and integration tools to purge duplicate logs, remove test artifact
 
 ## Standard Error Response Structure
 When incoming client request parameters fail validation criteria or violate multi-tenant safety parameters, paths short-circuit operations to return explicit structured JSON error payloads:
+<html>
+<body>
+<!--StartFragment--><html><head></head><body>
+HTTP Status | Error JSON Payload | Trigger Context Case Examples
+-- | -- | --
+400 Bad Request | {"error": "team_id query param required"} | Omitted mandatory team identifier lookups from list request parameters.
+400 Bad Request | {"error": "Invalid issue ID format..."} | Sent non-numeric strings, zeros, or negative numbers into identification path parameters.
+400 Bad Request | {"error": "Invalid title format. Must be a non-empty string under 256 characters."} | Passed whitespace-only text strings or text elements breaking character length boundaries.
+400 Bad Request | {"error": "Invalid assignment. Assignee must be an established member..."} | Requested initial or patch task distribution targeting a user ID that lacks membership inside that specific team workspace domain boundary.
+401 Unauthorized | {"error": "Unauthorized"} / {"error": "Session expired"} | Submitted API entry calls with completely omitted session tokens, missing headers, or stale/expired authentication tokens.
+403 Forbidden | {"error": "Forbidden"} | Attempted data mutations or resource retrieval inside team domains where the authenticated user does not belong.
+404 Not Found | {"error": "Issue not found"} | Triggered lookup requests, deletion steps, or patch loops using an issue identification number missing from D1 tables.
+
+</body></html><!--EndFragment-->
+</body>
+</html>
