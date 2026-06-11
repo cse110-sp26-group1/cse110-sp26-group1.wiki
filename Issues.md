@@ -252,3 +252,33 @@ Content-Type: application/json
 ```
 ### Purpose / Why We Need This Path
 Powers state changes on interactive user dashboards (such as drag-and-drop Kanban card transitions), collaborative assignment reallocation, and trial notes recorded during automated developer code execution runs. Utilizing SQL COALESCE update statements ensures that updating requests modify only explicit properties sent by the caller, keeping unmentioned elements safely isolated from accidental modification.
+
+## 5. Delete an Issue Endpoint
+### Endpoint Description
+This is the Delete an Issue endpoint. It purges a specific tracking row entry entirely from database active memory tables.
+
+### Method and URL Path
+`DELETE /issues/:id`
+
+### Parameter Matrix
+- id (Path Param, Required, Positive Integer): Primary identifier index of the targeted issue row. Missing paths or invalid numeric string characters fail early with a validation 400 Bad Request.
+
+### Example Request Line
+```http
+DELETE /issues/42 HTTP/1.1
+Host: localhost
+Authorization: Bearer perfect-session-token
+```
+### Example Response (200 OK)
+```json
+{
+  "success": true
+}
+```
+### Purpose / Why We Need This Path
+Allows users and integration tools to purge duplicate logs, remove test artifacts, or clear out faulty entries securely while keeping tenancy isolation parameters fully verified. Subsequent lookups directed to this identifier return a standard 404 Not Found response.
+
+---
+
+## Standard Error Response Structure
+When incoming client request parameters fail validation criteria or violate multi-tenant safety parameters, paths short-circuit operations to return explicit structured JSON error payloads:
