@@ -5,6 +5,7 @@
   - [[Prerequisites]]
   - [[Backend Setup]]
   - [[Frontend Setup]]
+  - [[Command-line tool Setup]]
   - [[Running Tests]]
 
 **Architecture**
