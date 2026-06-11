@@ -26,6 +26,8 @@
   - [[Styling]]
   - [[Frontend Testing]]
 
+**Command-line tool**
+- [[CLT]]
 **API Reference**
 - [[Issues]]
 - [[Teams]]
